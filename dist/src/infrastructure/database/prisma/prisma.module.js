@@ -10,6 +10,7 @@ exports.PrismaModule = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("./prisma.service");
 const prisma_user_repository_1 = require("./repositories/prisma-user.repository");
+const prisma_category_repository_1 = require("./repositories/prisma-category.repository");
 let PrismaModule = class PrismaModule {
 };
 exports.PrismaModule = PrismaModule;
@@ -21,8 +22,12 @@ exports.PrismaModule = PrismaModule = __decorate([
                 provide: 'IUserRepository',
                 useClass: prisma_user_repository_1.PrismaUserRepository,
             },
+            {
+                provide: 'ICategoryRepository',
+                useClass: prisma_category_repository_1.PrismaCategoryRepository,
+            },
         ],
-        exports: [prisma_service_1.PrismaService, 'IUserRepository'],
+        exports: [prisma_service_1.PrismaService, 'IUserRepository', 'ICategoryRepository'],
     })
 ], PrismaModule);
 //# sourceMappingURL=prisma.module.js.map

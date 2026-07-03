@@ -14,6 +14,12 @@ const create_user_use_case_1 = require("./application/use-cases/create-user.use-
 const login_use_case_1 = require("./application/use-cases/login.use-case");
 const jwt_1 = require("@nestjs/jwt");
 const auth_controller_1 = require("./presentation/controllers/auth.controller");
+const category_controller_1 = require("./presentation/controllers/category.controller");
+const create_category_use_case_1 = require("./application/use-cases/create-category.use-case");
+const update_category_use_case_1 = require("./application/use-cases/update-category.use-case");
+const delete_category_use_case_1 = require("./application/use-cases/delete-category.use-case");
+const get_category_by_id_use_case_1 = require("./application/use-cases/get-category.by-id.use-case");
+const list_categories_use_case_1 = require("./application/use-cases/list-categories.use-case");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -27,8 +33,8 @@ exports.AppModule = AppModule = __decorate([
                 signOptions: { expiresIn: '1m' }
             })
         ],
-        controllers: [user_controller_1.UserController, auth_controller_1.AuthController],
-        providers: [create_user_use_case_1.CreateUserUseCase, login_use_case_1.LoginUseCase],
+        controllers: [user_controller_1.UserController, auth_controller_1.AuthController, category_controller_1.CategoryController],
+        providers: [create_user_use_case_1.CreateUserUseCase, login_use_case_1.LoginUseCase, create_category_use_case_1.CreateCategoryUseCase, update_category_use_case_1.UpdateCategoryUseCase, delete_category_use_case_1.DeleteCategoryUseCase, get_category_by_id_use_case_1.GetCategoryByIdUseCase, list_categories_use_case_1.ListCategoriesUseCase],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map
