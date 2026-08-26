@@ -11,6 +11,12 @@ import { UpdateCategoryUseCase } from './application/use-cases/update-category.u
 import { DeleteCategoryUseCase } from './application/use-cases/delete-category.use-case';
 import { GetCategoryByIdUseCase } from './application/use-cases/get-category.by-id.use-case';
 import { ListCategoriesUseCase } from './application/use-cases/list-categories.use-case';
+import { TransactionController } from './presentation/controllers/transaction.controller';
+import { CreateTransactionUseCase } from './application/use-cases/create-transaction.use-case';
+import { UpdateTransactionUseCase } from './application/use-cases/update-trasaction.use-case';
+import { DeleteTransactionUseCase } from './application/use-cases/delete-transaction.use-case';
+import { GetTransactionByIdUseCase } from './application/use-cases/get-transaction-by-id.use-case';
+import { GetAllTransactionsUseCase } from './application/use-cases/get-all-transactions.use-case';
 
 @Module({
   imports: [
@@ -18,10 +24,10 @@ import { ListCategoriesUseCase } from './application/use-cases/list-categories.u
     JwtModule.register({
       global: true,
       secret: process.env.JWT_KEY,
-      signOptions: { expiresIn: '1m' }
+      signOptions: { expiresIn: '5m' }
     })
   ],
-  controllers: [UserController, AuthController, CategoryController],
-  providers: [CreateUserUseCase, LoginUseCase, CreateCategoryUseCase, UpdateCategoryUseCase, DeleteCategoryUseCase, GetCategoryByIdUseCase, ListCategoriesUseCase],
+  controllers: [UserController, AuthController, CategoryController, TransactionController],
+  providers: [CreateUserUseCase, LoginUseCase, CreateCategoryUseCase, UpdateCategoryUseCase, DeleteCategoryUseCase, GetCategoryByIdUseCase, ListCategoriesUseCase, CreateTransactionUseCase, UpdateTransactionUseCase, DeleteTransactionUseCase, GetTransactionByIdUseCase, GetAllTransactionsUseCase],
 })
 export class AppModule {}

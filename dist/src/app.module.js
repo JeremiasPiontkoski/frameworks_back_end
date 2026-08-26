@@ -20,6 +20,12 @@ const update_category_use_case_1 = require("./application/use-cases/update-categ
 const delete_category_use_case_1 = require("./application/use-cases/delete-category.use-case");
 const get_category_by_id_use_case_1 = require("./application/use-cases/get-category.by-id.use-case");
 const list_categories_use_case_1 = require("./application/use-cases/list-categories.use-case");
+const transaction_controller_1 = require("./presentation/controllers/transaction.controller");
+const create_transaction_use_case_1 = require("./application/use-cases/create-transaction.use-case");
+const update_trasaction_use_case_1 = require("./application/use-cases/update-trasaction.use-case");
+const delete_transaction_use_case_1 = require("./application/use-cases/delete-transaction.use-case");
+const get_transaction_by_id_use_case_1 = require("./application/use-cases/get-transaction-by-id.use-case");
+const get_all_transactions_use_case_1 = require("./application/use-cases/get-all-transactions.use-case");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -30,11 +36,11 @@ exports.AppModule = AppModule = __decorate([
             jwt_1.JwtModule.register({
                 global: true,
                 secret: process.env.JWT_KEY,
-                signOptions: { expiresIn: '1m' }
+                signOptions: { expiresIn: '5m' }
             })
         ],
-        controllers: [user_controller_1.UserController, auth_controller_1.AuthController, category_controller_1.CategoryController],
-        providers: [create_user_use_case_1.CreateUserUseCase, login_use_case_1.LoginUseCase, create_category_use_case_1.CreateCategoryUseCase, update_category_use_case_1.UpdateCategoryUseCase, delete_category_use_case_1.DeleteCategoryUseCase, get_category_by_id_use_case_1.GetCategoryByIdUseCase, list_categories_use_case_1.ListCategoriesUseCase],
+        controllers: [user_controller_1.UserController, auth_controller_1.AuthController, category_controller_1.CategoryController, transaction_controller_1.TransactionController],
+        providers: [create_user_use_case_1.CreateUserUseCase, login_use_case_1.LoginUseCase, create_category_use_case_1.CreateCategoryUseCase, update_category_use_case_1.UpdateCategoryUseCase, delete_category_use_case_1.DeleteCategoryUseCase, get_category_by_id_use_case_1.GetCategoryByIdUseCase, list_categories_use_case_1.ListCategoriesUseCase, create_transaction_use_case_1.CreateTransactionUseCase, update_trasaction_use_case_1.UpdateTransactionUseCase, delete_transaction_use_case_1.DeleteTransactionUseCase, get_transaction_by_id_use_case_1.GetTransactionByIdUseCase, get_all_transactions_use_case_1.GetAllTransactionsUseCase],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map
